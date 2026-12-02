@@ -2,26 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Try Windows 11</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#dce8f8">
+    <meta name="description" content="A playful, browser-based Windows 11 desktop simulation.">
+    <title>Windows 11 Web Desktop</title>
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- <div class="icons">
-        <img src="chromeicon.png" width="74px" alt="">
-        <div>Google Chrome</div>
-    </div> -->
-    <div class="taskbar">
-        <img src="icons.PNG" alt="">
-        <img class="right" src="taskbarright.PNG" alt="">
-    </div>
-    <div class="startmenu">
-        <img src="startmenu.PNG" alt="">
-    </div>
-    <video autoplay muted id="vid">
-        <source src="video.webm" type="video/webm">
-    </video>
+    <main class="desktop" id="desktop" aria-label="Windows 11 web desktop">
+        <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
+        <div class="desktop-icons" id="desktopIcons" aria-label="Desktop shortcuts"></div>
+        <div class="desktop-watermark">
+            <span>DEV BY BHEESHAM057</span>
+            <small>Browser desktop · simulated OS</small>
+        </div>
+        <section class="windows" id="windows" aria-label="Open applications"></section>
+
+        <section class="flyout start-panel" id="startPanel" aria-label="Start menu" hidden></section>
+        <section class="flyout search-panel" id="searchPanel" aria-label="Search" hidden></section>
+        <section class="flyout quick-panel" id="quickPanel" aria-label="Quick settings" hidden></section>
+        <section class="flyout notification-panel" id="notificationPanel" aria-label="Notification center" hidden></section>
+        <section class="flyout calendar-panel" id="calendarPanel" aria-label="Calendar" hidden></section>
+        <div class="context-menu" id="contextMenu" role="menu" hidden></div>
+        <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+        <footer class="taskbar" aria-label="Taskbar">
+            <div class="taskbar-start">
+                <button class="taskbar-button weather-button" type="button" data-launch="weather" aria-label="Weather" title="Open Weather">
+                    <span class="weather-icon" data-icon="cloud"></span><span class="weather-copy"><strong>Weather</strong><small>Live forecast</small></span>
+                </button>
+            </div>
+            <nav class="taskbar-center" aria-label="Pinned applications">
+                <button class="taskbar-button" type="button" data-panel="startPanel" aria-label="Start" title="Start"><span class="windows-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+                <button class="taskbar-button" type="button" data-panel="searchPanel" aria-label="Search" title="Search"><span class="icon-slot" data-icon="search"></span></button>
+                <button class="taskbar-button" type="button" data-launch="explorer" aria-label="File Explorer" title="File Explorer"><span class="app-icon explorer-icon" data-icon="folder"></span></button>
+                <button class="taskbar-button" type="button" data-launch="browser" aria-label="Browser" title="Browser"><span class="app-icon browser-icon" data-icon="globe"></span></button>
+                <button class="taskbar-button" type="button" data-launch="calendar" aria-label="Calendar" title="Calendar"><span class="app-icon app-calendar" data-icon="calendar"></span></button>
+                <div class="running-apps" id="runningApps"></div>
+            </nav>
+            <div class="taskbar-end">
+                <button class="taskbar-button tray-button" type="button" data-panel="quickPanel" aria-label="Quick settings">
+                    <span data-icon="wifi"></span><span data-icon="volume"></span>
+                </button>
+                <button class="taskbar-button clock-button" type="button" data-panel="calendarPanel" aria-label="Date and time">
+                    <span id="taskbarTime"></span><small id="taskbarDate"></small>
+                </button>
+                <button class="taskbar-button notification-button" type="button" data-panel="notificationPanel" aria-label="Notifications">
+                    <span data-icon="bell"></span><b class="notification-dot" id="notificationDot"></b>
+                </button>
+            </div>
+        </footer>
+    </main>
+    <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 </html>
